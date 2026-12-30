@@ -1,0 +1,356 @@
+@font-face {
+  font-family: "ASL Barlow";
+  src: url($asl-barlow-regular) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ASL Barlow";
+  src: url($asl-barlow-medium) format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ASL Barlow";
+  src: url($asl-barlow-semibold) format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ASL Barlow";
+  src: url($asl-barlow-bold) format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+html:root {
+  --font-family: "ASL Barlow", system-ui, sans-serif;
+  --heading-font-family: var(--font-family);
+  --asl-night: #081721;
+  --asl-lime: #b7ef4a;
+  --asl-cyan: #16bfd1;
+  --asl-paper: light-dark(#f3f4ee, #141414);
+  --asl-line: light-dark(#d5ddd8, #414141);
+  --asl-muted: light-dark(#52636c, #bcbcbc);
+  --asl-focus: light-dark(#087482, #70d4df);
+  --asl-action-ink: light-dark(#fff, #081721);
+  --asl-spectrum: linear-gradient(90deg, var(--asl-lime), var(--asl-cyan));
+  --asl-panel-radius: 12px;
+  --asl-control-radius: 7px;
+}
+
+body {
+  background: var(--asl-paper);
+}
+
+#main-outlet :is(a, button, input, textarea, select, [tabindex]):focus-visible,
+.sidebar-wrapper :is(a, button, [tabindex]):focus-visible,
+#reply-control :is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--asl-focus);
+  outline-offset: 2px;
+}
+
+.d-header {
+  background: linear-gradient(var(--asl-lime), var(--asl-lime)) bottom / 100% 3px no-repeat,
+    var(--header_background);
+
+  .title a:has(#site-logo) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 0.6rem;
+    color: var(--header_primary);
+
+    &::before {
+      content: "";
+      flex: none;
+      inline-size: 5.4rem;
+      block-size: 2.35rem;
+      background: #fff url($asl-logo) 0.35rem center / auto 2.1rem no-repeat;
+      border-radius: 4px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 100%, 0 100%);
+    }
+
+    &:has(.logo-big)::after {
+      content: "Community Forum";
+      content: "Community Forum" / "";
+      font-size: var(--font-up-2);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    // Keep the native image alternative text as the name of the home link.
+    #site-logo {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      opacity: 0;
+    }
+  }
+
+  :is(a, button, input, [tabindex]):focus-visible {
+    outline: 3px solid var(--asl-cyan);
+    outline-offset: 2px;
+  }
+
+  .custom-header-links .headerLink a {
+    font-size: var(--font-0);
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .btn-primary {
+    color: #fff;
+    background: #087482;
+
+    &:hover {
+      color: #fff;
+      background: #055a65;
+    }
+  }
+}
+
+.sidebar-wrapper {
+  --d-sidebar-background: var(--asl-paper);
+  --d-sidebar-border-color: var(--asl-line);
+
+  .sidebar-section-link.active {
+    font-weight: 700;
+  }
+}
+
+:is(.navigation-container, .list-controls, .topic-footer-main-buttons, #reply-control) .btn {
+  border-radius: var(--asl-control-radius);
+}
+
+#main-outlet .btn-primary,
+#reply-control .btn-primary {
+  color: var(--asl-action-ink);
+  font-weight: 600;
+
+  &:hover {
+    background: light-dark(#055a65, var(--quaternary));
+  }
+}
+
+:is(.above-main-container-outlet.welcome-link-banner-connectors, .below-site-header-outlet.welcome-link-banner-connector) {
+  --asl-welcome-ink: #f3f4ee;
+
+  .welcome-link-banner-wrapper.welcome-link-banner-wrapper {
+    margin-block: 0.75rem;
+    background: transparent;
+  }
+
+  .welcome-wrapper.welcome-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: var(--asl-panel-radius);
+    box-shadow: none;
+    background:
+      var(--asl-spectrum) top left / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 31px, #ffffff0a 31px 32px),
+      light-dark(var(--asl-night), #191919);
+    color: var(--asl-welcome-ink);
+  }
+
+  .welcome-wrapper .welcome-content {
+    padding: 0.8rem 2.5rem 0.75rem 1rem;
+    text-align: start;
+
+    h2 {
+      margin: 0;
+      font-size: var(--font-up-3);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      color: light-dark(#c0cfd1, #c9c9c9);
+    }
+  }
+
+  .welcome-wrapper .featured-banner-link:not(:has(> div)) {
+    display: none;
+  }
+
+  .welcome-wrapper .featured-banner-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0 0.5rem;
+    padding: 0.35rem 0.65rem 0.65rem;
+
+    > div {
+      width: auto;
+
+      a {
+        align-items: center;
+        min-height: 2.25rem;
+        padding: 0.3rem 0.55rem;
+        color: var(--asl-welcome-ink);
+        border-radius: var(--asl-control-radius);
+
+        &:hover {
+          color: var(--asl-welcome-ink);
+          background: light-dark(#17343e, #2b2b2b);
+        }
+      }
+
+      h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: var(--font-0);
+        font-weight: 600;
+      }
+
+      a .d-icon,
+      a:hover .d-icon {
+        margin: 0;
+        color: var(--asl-cyan);
+        font-size: 1em;
+      }
+    }
+  }
+
+  .welcome-wrapper .welcome-link-banner-close {
+    color: var(--asl-welcome-ink);
+
+    .d-icon {
+      color: inherit;
+    }
+  }
+
+  .welcome-wrapper :is(a, button):focus-visible {
+    outline: 3px solid var(--asl-cyan);
+    outline-offset: 2px;
+  }
+}
+
+// Keep native search and show a single welcome heading when the component is present.
+body:has(:is(.above-main-container-outlet.welcome-link-banner-connectors, .below-site-header-outlet.welcome-link-banner-connector) .welcome-wrapper)
+  .welcome-banner.--location-above-topic-content {
+  --d-welcome-banner-padding-top: 0.75rem;
+  --d-welcome-banner-padding-bottom: 0.75rem;
+  --d-welcome-banner-title-margin-bottom: 0;
+
+  .welcome-banner__title {
+    display: none;
+  }
+}
+
+#list-area .contents {
+  background: var(--secondary);
+  border: 1px solid var(--asl-line);
+  border-radius: var(--asl-panel-radius);
+}
+
+#list-area .topic-list {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+
+  .topic-list-header .topic-list-data {
+    color: var(--asl-muted);
+    font-weight: 600;
+  }
+
+  .topic-list-body .topic-list-item {
+    border-color: var(--asl-line);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .main-link a.title {
+    font-weight: 600;
+  }
+
+  .topic-list-data:first-child {
+    padding-inline-start: 0.85rem;
+  }
+
+  .topic-list-data:last-child {
+    padding-inline-end: 0.85rem;
+  }
+}
+
+.category-list .category-list-item,
+.topic-post article {
+  background: var(--secondary);
+}
+
+.topic-body {
+  border-color: var(--asl-line);
+}
+
+.topic-post .cooked,
+#reply-control .d-editor-preview {
+  font-family: var(--font-family);
+  font-size: 1.125rem;
+  line-height: 1.7;
+
+  :is(pre, code) {
+    font-family: var(--d-font-family--monospace);
+  }
+
+  pre {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  blockquote {
+    border-inline-start-color: var(--tertiary);
+  }
+}
+
+.topic-post .cooked {
+  max-inline-size: 70ch;
+}
+
+.timeline-container .topic-timeline .timeline-scrollarea {
+  border-color: var(--asl-line);
+}
+
+#reply-control {
+  border-block-start: 2px solid var(--tertiary);
+}
+
+@media (max-width: 39.99rem) {
+  .topic-post .cooked {
+    padding-inline: 0.75rem;
+  }
+
+  .d-header .title a:has(#site-logo) {
+    &::before {
+      inline-size: 4.55rem;
+      block-size: 2.1rem;
+      background-size: auto 1.8rem;
+    }
+
+    &:has(.logo-big)::after {
+      display: none;
+    }
+  }
+
+  :is(.above-main-container-outlet.welcome-link-banner-connectors, .below-site-header-outlet.welcome-link-banner-connector)
+    .welcome-wrapper
+    .featured-banner-link > div a {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}

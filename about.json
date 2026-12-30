@@ -1,0 +1,47 @@
+{
+  "name": "AllStarLink Community · Signal Network",
+  "authors": "AllStarLink",
+  "about_url": "https://www.allstarlink.org/style-guide/",
+  "theme_version": "0.1.11",
+  "component": false,
+  "modifiers": {
+    "only_theme_color_schemes": true
+  },
+  "assets": {
+    "asl-logo": "assets/allstarlink-logo.png",
+    "asl-barlow-regular": "assets/barlow-400.woff2",
+    "asl-barlow-medium": "assets/barlow-500.woff2",
+    "asl-barlow-semibold": "assets/barlow-600.woff2",
+    "asl-barlow-bold": "assets/barlow-700.woff2"
+  },
+  "color_schemes": {
+    "Signal Network Light": {
+      "primary": "10212b",
+      "secondary": "ffffff",
+      "tertiary": "087482",
+      "quaternary": "075b66",
+      "header_background": "081721",
+      "header_primary": "f3f4ee",
+      "highlight": "f2b544",
+      "danger": "b43e35",
+      "success": "26733c",
+      "love": "b43e35",
+      "selected": "dcecea",
+      "hover": "edf4f2"
+    },
+    "Signal Network Dark": {
+      "primary": "f0f0f0",
+      "secondary": "202020",
+      "tertiary": "9bc9ed",
+      "quaternary": "c4e1f7",
+      "header_background": "081721",
+      "header_primary": "f3f4ee",
+      "highlight": "f2b544",
+      "danger": "f18a7f",
+      "success": "86d49a",
+      "love": "f18a7f",
+      "selected": "353535",
+      "hover": "2b2b2b"
+    }
+  }
+}
