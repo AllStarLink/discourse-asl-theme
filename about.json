@@ -2,7 +2,7 @@
   "name": "AllStarLink Community · Signal Network",
   "authors": "AllStarLink",
   "about_url": "https://www.allstarlink.org/style-guide/",
-  "theme_version": "0.1.11",
+  "theme_version": "0.1.12",
   "component": false,
   "modifiers": {
     "only_theme_color_schemes": true

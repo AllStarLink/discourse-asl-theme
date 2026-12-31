@@ -50,6 +50,39 @@ body {
   background: var(--asl-paper);
 }
 
+// Follow Discourse's selected palette, including a manual override of Auto.
+@container style(--scheme-type: light) {
+  body {
+    --d-link-color: #333;
+    --title-color: var(--d-link-color);
+    --title-color--read: #555;
+  }
+
+  .sidebar-wrapper {
+    --d-sidebar-link-color: var(--d-link-color);
+    --d-sidebar-active-color: var(--d-link-color);
+    --d-sidebar-highlight-color: var(--tertiary);
+  }
+
+  .nav-pills > li > a {
+    --d-nav-color: var(--d-link-color);
+    --d-nav-color--active: var(--d-link-color);
+    --d-nav-color--hover: var(--tertiary);
+  }
+
+  a:hover {
+    --d-link-color: var(--tertiary);
+    --title-color: var(--tertiary);
+    --title-color--read: var(--tertiary);
+  }
+
+  :is(.topic-post .cooked, #reply-control .d-editor-preview)
+    a[href]:not(.btn, .mention, .hashtag-cooked, .lightbox, .onebox, .onebox *, .badge-wrapper) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
 #main-outlet :is(a, button, input, textarea, select, [tabindex]):focus-visible,
 .sidebar-wrapper :is(a, button, [tabindex]):focus-visible,
 #reply-control :is(a, button, input, textarea, [tabindex]):focus-visible {
