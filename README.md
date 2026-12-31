@@ -2,8 +2,8 @@
 
 A standalone Discourse theme for the AllStarLink Community Forum. It adapts the
 [Signal Network style guide](https://www.allstarlink.org/style-guide/) using a
-Broadcast Night masthead, Field Paper surfaces, Barlow, and paired light and dark
-palettes.
+Broadcast Night masthead, Field Paper surfaces, Inter, and paired light and dark
+palettes. Paragraphs use a 1.3 line height.
 
 ## Install and preview
 
@@ -18,9 +18,9 @@ out of the user-selectable list until it is ready for broader review.
 The color schemes are bundled with the theme. Use **Color mode** in the
 sidebar footer to switch between Light, Dark, and Auto. The theme uses
 Discourse's native appearance selector, including the site's placement if
-one has already been configured. Barlow is packaged from Fontsource under the
-SIL Open Font License in `assets/OFL-Barlow.txt`. The AllStarLink logo comes
-from the main AllStarLink website's asset library.
+one has already been configured. The variable Inter Latin fonts come from
+Fontsource Inter 6.0.2 under the SIL Open Font License in `assets/OFL-Inter.txt`.
+The AllStarLink logo comes from the main AllStarLink website's asset library.
 
 For an update, import the new archive into the existing theme. Check its child
 components, both color schemes, and the preview before considering a change to

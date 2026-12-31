@@ -2,17 +2,15 @@
   "name": "AllStarLink Community · Signal Network",
   "authors": "AllStarLink",
   "about_url": "https://www.allstarlink.org/style-guide/",
-  "theme_version": "0.1.12",
+  "theme_version": "0.1.13",
   "component": false,
   "modifiers": {
     "only_theme_color_schemes": true
   },
   "assets": {
     "asl-logo": "assets/allstarlink-logo.png",
-    "asl-barlow-regular": "assets/barlow-400.woff2",
-    "asl-barlow-medium": "assets/barlow-500.woff2",
-    "asl-barlow-semibold": "assets/barlow-600.woff2",
-    "asl-barlow-bold": "assets/barlow-700.woff2"
+    "asl-inter-normal": "assets/inter-latin-wght-normal.woff2",
+    "asl-inter-italic": "assets/inter-latin-wght-italic.woff2"
   },
   "color_schemes": {
     "Signal Network Light": {
